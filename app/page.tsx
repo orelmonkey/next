@@ -1,12 +1,16 @@
-import Link from "next/link";
-import ProductCard from "./components/ProductCard";
+import Link from 'next/link';
+import { getServerSession } from 'next-auth';
+import ProductCard from './components/ProductCard';
+import { authOptions } from './api/auth/[...nextauth]/route';
 
-export default function Home() {
+export default async function Home() {
+  const session = await getServerSession(authOptions);
+
   return (
     <main>
-      <h1>Hello</h1>
-      <Link href="/users">users</Link>
+      <h1>Hello {session?.user?.name}</h1>
+      <Link href='/users'>Users</Link>
       <ProductCard />
     </main>
-  )
+  );
 }
