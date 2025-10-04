@@ -4,10 +4,11 @@ import { prisma } from '@/prisma/client';
 
 export async function GET(
   request: NextRequest,
-  { params: { id } }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
+  const { id } = await params;
   const user = await prisma.user.findUnique({
-    where: { id: Number(id) },
+    where: { id },
   });
   if (!user) return NextResponse.json({ error: 'User not found' }, { status: 404 });
   return NextResponse.json(user);
@@ -15,15 +16,16 @@ export async function GET(
 
 export async function PUT(
   request: NextRequest,
-  { params: { id } }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
+  const { id } = await params;
   const body = await request.json();
   const validation = schema.safeParse(body);
 
   if (!validation.success) return NextResponse.json(validation.error, { status: 400 });
 
   const user = await prisma.user.findUnique({
-    where: { id: Number(id) },
+    where: { id },
   });
   if (!user) return NextResponse.json({ error: 'User not found' }, { status: 404 });
 
@@ -36,10 +38,11 @@ export async function PUT(
 
 export async function DELETE(
   request: NextRequest,
-  { params: { id } }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
+  const { id } = await params;
   const user = await prisma.user.findUnique({
-    where: { id: Number(id) },
+    where: { id },
   });
   if (!user) return NextResponse.json({ error: 'User not found' }, { status: 404 });
 
